@@ -1,0 +1,6 @@
+image,expected_condition,unseen_defect_type,description,pocket_details,source
+unseen_01_hairline_crack.jpg,REJECT,hairline_crack,Hairline crack across tablet face,R1C3:hairline_crack,synthetic_simulated
+unseen_02_ink_smudge.jpg,REJECT,ink_smudge,Printer ink smudge on tablet surface,R2C2:ink_smudge,synthetic_simulated
+unseen_03_foil_glare.jpg,ACCEPT,foil_glare,Strong specular glare streak over intact strip,strip:specular_foil_glare,synthetic_simulated
+unseen_04_foreign_speck.jpg,REJECT,foreign_speck,Tiny dark foreign particle on tablet,R2C3:foreign_speck,synthetic_simulated
+unseen_05_micro_chip.jpg,REJECT,micro_chip,Micro edge chip below rule threshold,R1C3:micro_chip,synthetic_simulated

@@ -1,0 +1,6 @@
+image,unseen_defect_type,expected_condition,rule_prediction,detected_label,defective_pockets,processing_time_ms,outcome
+unseen_01_hairline_crack.jpg,hairline_crack,REJECT,ACCEPT,none,none,80.367,MISSED_DEFECT (FN)
+unseen_02_ink_smudge.jpg,ink_smudge,REJECT,ACCEPT,none,none,64.572,MISSED_DEFECT (FN)
+unseen_03_foil_glare.jpg,foil_glare,ACCEPT,REJECT,broken,R1C2:broken;R1C3:broken;R2C3:broken;R2C4:broken,69.560,FALSE_ALARM (FP)
+unseen_04_foreign_speck.jpg,foreign_speck,REJECT,ACCEPT,none,none,67.386,MISSED_DEFECT (FN)
+unseen_05_micro_chip.jpg,micro_chip,REJECT,REJECT,broken,R1C3:broken,63.767,CORRECT

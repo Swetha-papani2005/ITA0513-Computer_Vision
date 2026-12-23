@@ -1,0 +1,1 @@
+Examine this tablet strip image. Identify whether any tablets are missing, broken or have an incorrect colour. Classify the strip as ACCEPT or REJECT and briefly explain the reason. If the image is unclear, state UNCERTAIN.

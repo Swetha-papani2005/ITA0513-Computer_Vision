@@ -1,0 +1,11 @@
+image,condition,defect_type,defect_count,pocket_details,lighting,source
+strip_01.jpg,REJECT,missing,1,R2C1:missing,dim,synthetic_simulated
+strip_02.jpg,ACCEPT,none,0,all_10_tablets_ok,bright,synthetic_simulated
+strip_03.jpg,ACCEPT,none,0,all_10_tablets_ok,warm_hall,synthetic_simulated
+strip_04.jpg,ACCEPT,none,0,all_10_tablets_ok,side_gradient,synthetic_simulated
+strip_05.jpg,REJECT,wrong_colour,1,R2C1:wrong_colour_yellow,warm_hall,synthetic_simulated
+strip_06.jpg,ACCEPT,none,0,all_10_tablets_ok,side_gradient,synthetic_simulated
+strip_07.jpg,REJECT,broken,1,R1C5:broken_chip,side_gradient,synthetic_simulated
+strip_08.jpg,REJECT,broken,2,R1C5:broken_half;R2C5:broken_chip,normal,synthetic_simulated
+strip_09.jpg,REJECT,wrong_colour,1,R2C2:wrong_colour_yellow,dim,synthetic_simulated
+strip_16.jpg,REJECT,missing,1,R2C5:missing,dim,synthetic_simulated

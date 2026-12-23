@@ -1,0 +1,50 @@
+{
+  "project_name": "Computer_Vision_Task1_Tablet_Strip_Inspection",
+  "paths": {
+    "dataset_dir": "dataset",
+    "unseen_dir": "unseen_defect_test",
+    "labels_csv": "dataset/labels.csv",
+    "unseen_labels_csv": "unseen_defect_test/unseen_labels.csv",
+    "enhanced_dir": "enhanced_images",
+    "manual_results_dir": "manual_results",
+    "automated_results_dir": "automated_results",
+    "vlm_results_dir": "vlm_results",
+    "reports_dir": "reports"
+  },
+  "inspection_target": {
+    "required_strips_per_second": 4.0,
+    "max_time_per_strip_sec": 0.25,
+    "shift_hours": 8,
+    "expected_rows": 2,
+    "expected_cols": 5,
+    "pixels_per_mm": 7.0
+  },
+  "manual_protocol": {
+    "evaluators": ["E1", "E2", "E3"],
+    "rounds": [1, 2],
+    "random_seed": 42
+  },
+  "enhancement_params": {
+    "resize_scale": 2.0,
+    "zoom_factor": 2.2,
+    "zoom_crop_ratio": 0.45
+  },
+  "automated_rules": {
+    "expected_tablet_diameter_mm": 10.1,
+    "min_presence_fill_ratio": 0.58,
+    "max_colour_saturation": 68.0,
+    "min_tablet_value": 155.0,
+    "max_ref_bgr_distance": 38.0,
+    "min_intact_area_ratio": 0.86,
+    "min_circularity": 0.84,
+    "min_solidity": 0.968,
+    "max_internal_edge_density": 0.11,
+    "repeatability_passes": 5,
+    "ref_tablet_bgr": [232, 236, 240]
+  },
+  "vlm": {
+    "num_images": 10,
+    "repeat_runs": 2,
+    "fixed_prompt": "Examine this tablet strip image. Identify whether any tablets are missing, broken or have an incorrect colour. Classify the strip as ACCEPT or REJECT and briefly explain the reason. If the image is unclear, state UNCERTAIN."
+  }
+}
