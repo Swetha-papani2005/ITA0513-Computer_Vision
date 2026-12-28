@@ -1,0 +1,42 @@
+========================================================================================
+TASK 6 (PDF TASK 4): SAMPLING - COMPARE SPATIAL RESOLUTIONS
+========================================================================================
+FOV: 120 x 90 mm  |  Smallest defect: 0.4 mm  |  v = 0.4 m/s (400 mm/s)
+Min frame rate: 400 / 90 = 4.44 fps  |  Available storage: 2.0 TB  |  Escape <= 0.5%
+
+1. SPATIAL RESOLUTION, DATA RATE, 30-DAY STORAGE & MEASURED CPU TIME
+----------------------------------------------------------------------------------------
+Res               mm/px   px/0.4     ±Err   MB/frm     MB/s    30d TB   CPU ms  MaxFPS
+----------------------------------------------------------------------------------------
+640 x 480       0.1875     2.13  0.094mm     0.92     4.10    10.62T    1.27   784.9
+1600 x 1200     0.0750     5.33  0.037mm     5.76    25.60    66.36T    9.98   100.2
+3000 x 2000     0.0400    10.00  0.020mm    18.00    80.00   207.36T   25.25    39.6
+
+2. MEASURED 0.4 mm DEFECT DETECTION (40 PIN-HOLES, THRESH=72 GL)
+----------------------------------------------------------------------------------------
+Res         Method          Found   Esc %  MinDrop  MeanDiam  MeanErr  <=0.5%
+----------------------------------------------------------------------------------------
+640x480     INTER_NEAREST   40/40    0.0%   75.0GL   0.414mm  0.035mm    PASS
+640x480     INTER_AREA      37/40    7.5%   64.0GL   0.424mm  0.029mm    FAIL
+1600x1200   INTER_NEAREST   40/40    0.0%   76.0GL   0.426mm  0.029mm    PASS
+1600x1200   INTER_AREA      40/40    0.0%   76.0GL   0.427mm  0.027mm    PASS
+3000x2000   INTER_NEAREST   40/40    0.0%   76.0GL   0.424mm  0.024mm    PASS
+3000x2000   INTER_AREA      40/40    0.0%   76.0GL   0.424mm  0.024mm    PASS
+
+3. COMPRESSED STORAGE CHECK (BLISTER STRIP AT 4 STRIPS/S, 30 DAYS)
+----------------------------------------------------------------------------------------
+Resolution            PDF Near PNG  PDF Area PNG   Strip PNG     JPG-92    30d JPG
+----------------------------------------------------------------------------------------
+640x480 (0.3MP)             2327 B        2369 B    145.7 KB    28.3 KB    0.30 TB
+1600x1200 (2MP)             9173 B        9266 B    895.2 KB   136.6 KB    1.45 TB
+3000x2000 (6MP)            23268 B       23268 B   3374.4 KB   486.9 KB    5.17 TB
+
+4. RECOMMENDED RESOLUTION FOR SAFECURE PHARMA
+----------------------------------------------------------------------------------------
+SELECTED: B. 1600 x 1200 (2 MP) — 0.075 mm/px, 5.33 px per 0.4 mm defect
+  - Above preferred 3-4 px Nyquist guideline; 100% detected with lower load than 6 MP.
+  - Reject 0.3 MP (2.13 px marginal; escape rate: 7.5% AREA, 0.0% NEAREST vs <=0.5% limit).
+  - 6 MP gives best detail (10 px) but 2.5x CPU time, 80 MB/s GigE & 207.36 TB uncomp.
+  - Never use GAN super-resolution (e.g. Real-ESRGAN) as audit evidence!
+
+Saved CSVs & resized images to: C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task6_Spatial_Resolution_Sampling\results and C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task6_Spatial_Resolution_Sampling\sampling_output

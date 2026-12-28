@@ -24,3 +24,13 @@ Compares three sensor/acquisition setups for the **SafeCure Pharma** line (`0.4 
 - **B. Area-scan global-shutter CMOS + `0.1 ms` LED strobe (Selected)**: `0.04 mm` blur (`0.1×` defect), zero skew, suppresses flicker, passes all 3 defects within the `₹2,00,000` budget.
 - **C. Line-scan camera (`4,000 Hz` at `0.10 mm/px`)**: Sharp when encoder-synced; compresses to `81.8 mm` (`+10%`) or stretches to `100.0 mm` (`−10%`) without encoder sync.
 - **Full Report & Screenshots**: [Task5_Image_Sensing_Acquisition/reports/REPORT.md](./Task5_Image_Sensing_Acquisition/reports/REPORT.md)
+
+---
+
+### [Task 6 (PDF Task 4) — Sampling: Compare Spatial Resolutions](./Task6_Spatial_Resolution_Sampling/)
+Compares **`640 × 480` (0.3 MP)**, **`1600 × 1200` (2 MP)**, and **`3000 × 2000` (6 MP)** using `cv2.resize` (`INTER_NEAREST` vs `INTER_AREA`) on the **SafeCure Pharma** line (`120 × 90 mm` FOV, `0.4 mm` defect, `4.44 fps` min, `2 TB` / 30-day storage):
+
+- **A. `640 × 480` (0.3 MP)**: `2.13 px` / defect (marginal; **7.5% escape rate** under `INTER_AREA` at 72 GL threshold, fails `≤ 0.5%`).
+- **B. `1600 × 1200` (2 MP — Selected)**: `5.33 px` / defect, **0.0% escape**, `1.45 TB` compressed 30-day storage (fits `2 TB`), fast CPU processing.
+- **C. `3000 × 2000` (6 MP)**: `10.00 px` / defect, lowest error, but `80 MB/s` GigE & `5.17 TB` compressed (`207.36 TB` uncompressed) exceeds `2 TB`.
+- **Full Report & Screenshots**: [Task6_Spatial_Resolution_Sampling/reports/REPORT.md](./Task6_Spatial_Resolution_Sampling/reports/REPORT.md)
