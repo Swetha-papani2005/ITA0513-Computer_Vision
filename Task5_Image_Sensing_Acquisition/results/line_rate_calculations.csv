@@ -1,0 +1,4 @@
+pixel_pitch_mm,px_per_0p4mm_defect,sensor_width_px,required_line_rate_hz,lines_per_90mm_fov,mono_bandwidth_MB_s,notes
+0.2,2.0,600,2000.0,450,1.2,Nyquist minimum (2 px / 0.4 mm defect)
+0.1,4.0,1200,4000.0,900,4.8,Recommended (4 px / 0.4 mm defect)
+0.05,8.0,2400,8000.0,1800,19.2,High-precision (8 px / 0.4 mm defect)

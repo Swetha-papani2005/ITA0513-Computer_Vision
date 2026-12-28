@@ -1,0 +1,4 @@
+condition,belt_speed_m_s,A_4ms_blur_mm,A_skew_16p7ms_mm,C_unsync_scale_pct,C_unsync_strip_len_mm,C_sync_strip_len_mm
+Nominal (0%),0.4,1.6,6.67,100.0,90.0,90.0
+Slow (-10%),0.36,1.44,6.0,111.1,100.0,90.0
+Fast (+10%),0.44,1.76,7.33,90.9,81.82,90.0

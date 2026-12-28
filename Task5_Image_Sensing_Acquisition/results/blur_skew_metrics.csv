@@ -1,0 +1,4 @@
+exposure_ms,belt_speed_m_s,blur_mm,blur_px,blur_vs_0p4mm_defect,rolling_skew_mm_16p7ms,pinhole_drop_gl,pinhole_snr,pinhole_fwhm_mm,pinhole_detect,chip_drop_gl,chip_detect,crack_drop_gl,crack_detect
+0.1,0.4,0.04,0.4,0.10x,6.67,169.0,65.9,0.4,PASS,164.0,PASS,6.0,PASS
+1.0,0.4,0.4,4.0,1.00x,6.67,165.0,67.6,0.5,PASS,163.0,PASS,4.0,FAIL
+4.0,0.4,1.6,16.0,4.00x,6.67,44.0,19.1,1.5,FAIL,99.0,FAIL,3.0,FAIL

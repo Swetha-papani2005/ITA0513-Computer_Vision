@@ -1,0 +1,43 @@
+====================================================================================
+TASK 5 (PDF TASK 4): IMAGE SENSING & ACQUISITION - SENSOR COMPARISON
+====================================================================================
+Scenario       : SafeCure Pharma | v = 0.4 m/s | FOV = 120 x 90 mm | 4 strips/s
+Sampling       : 0.10 mm/px (1200 x 900 px, 4 px per 0.4 mm defect)
+Ambient light  : 500-800 lux fluorescent (100 Hz flicker, 10 ms period)
+
+1. MOTION BLUR & 0.4 mm DEFECT DETECTABILITY (v = 0.4 m/s = 400 mm/s)
+------------------------------------------------------------------------------------
+  Exposure   Blur(mm)   vs 0.4mm   Pin-hole GL     SNR     FWHM    Pin   Chip  Crack
+------------------------------------------------------------------------------------
+    0.1 ms      0.04      0.10x      169.0 GL   65.9   0.40mm   PASS   PASS   PASS
+    1.0 ms      0.40      1.00x      165.0 GL   67.6   0.50mm   PASS   PASS   FAIL
+    4.0 ms      1.60      4.00x       44.0 GL   19.1   1.50mm   FAIL   FAIL   FAIL
+------------------------------------------------------------------------------------
+Rolling-shutter skew (A, T_read = 16.67 ms): 6.67 mm full-frame shift
+  (across a 60 mm strip height: 4.45 mm diagonal tilt!)
+
+2. REQUIRED LINE RATE FOR ARRANGEMENT C (LINE-SCAN CAMERA)
+------------------------------------------------------------------------------------
+ Pitch (mm/px)   Px / 0.4mm   Width (px)      Line Rate      Mono BW
+------------------------------------------------------------------------------------
+          0.20         2.0x          600        2000 Hz     1.20 MB/s
+          0.10         4.0x         1200        4000 Hz     4.80 MB/s
+          0.05         8.0x         2400        8000 Hz    19.20 MB/s
+
+3. BELT SPEED VARIATION (+-10%) IMPACT
+------------------------------------------------------------------------------------
+Condition            Speed   A(4ms) Blur     A Skew   C Unsync Scale   Strip Len
+------------------------------------------------------------------------------------
+Nominal (0%)       0.40 m/s       1.60 mm    6.67 mm          100.0%    90.00 mm
+Slow (-10%)        0.36 m/s       1.44 mm    6.00 mm          111.1%   100.00 mm
+Fast (+10%)        0.44 m/s       1.76 mm    7.33 mm           90.9%    81.82 mm
+
+4. RECOMMENDED ARRANGEMENT FOR SAFECURE PHARMA
+------------------------------------------------------------------------------------
+SELECTED: B. Area-scan global-shutter CMOS + encoder-triggered 0.1 ms LED strobe
+  - Blur = 0.04 mm (10x smaller than 0.4 mm defect) | Zero skew | Beats 100 Hz flicker
+  - Frame rate needed: 4 fps (10 fps camera gives ample margin) | Fits Rs. 2,00,000 budget
+
+Saved CSVs & simulated images to: C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task5_Image_Sensing_Acquisition\results and C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task5_Image_Sensing_Acquisition\outputs
+  - blur_skew_metrics.csv | defect_detectability.csv
+  - line_rate_calculations.csv | speed_variation_analysis.csv

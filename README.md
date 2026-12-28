@@ -14,3 +14,13 @@ Compares three pharmaceutical tablet-strip inspection approaches against a **4 s
 - **Full Results & Charts**: [Task1_Inspection_Approaches/reports/results_summary.md](./Task1_Inspection_Approaches/reports/results_summary.md)
 
 > **Data Provenance Note:** The 30 strip images and 5 unseen-defect images are tagged `synthetic_simulated` in `dataset/labels.csv`.
+
+---
+
+### [Task 5 (PDF Task 4) — Image Sensing and Acquisition: Compare Sensor Arrangements](./Task5_Image_Sensing_Acquisition/)
+Compares three sensor/acquisition setups for the **SafeCure Pharma** line (`0.4 m/s`, `120 × 90 mm` FOV, `0.4 mm` smallest defect, `100 Hz` flicker) using Python/OpenCV physics simulation:
+
+- **A. Area-scan rolling-shutter CMOS**: `6.67 mm` full-frame skew (`4.45 mm` tilt across 60 mm strip), `100 Hz` flicker banding, and `1.60 mm` blur at `4 ms` (**fails** pin-hole, chip & 10-GL crack).
+- **B. Area-scan global-shutter CMOS + `0.1 ms` LED strobe (Selected)**: `0.04 mm` blur (`0.1×` defect), zero skew, suppresses flicker, passes all 3 defects within the `₹2,00,000` budget.
+- **C. Line-scan camera (`4,000 Hz` at `0.10 mm/px`)**: Sharp when encoder-synced; compresses to `81.8 mm` (`+10%`) or stretches to `100.0 mm` (`−10%`) without encoder sync.
+- **Full Report & Screenshots**: [Task5_Image_Sensing_Acquisition/reports/REPORT.md](./Task5_Image_Sensing_Acquisition/reports/REPORT.md)
