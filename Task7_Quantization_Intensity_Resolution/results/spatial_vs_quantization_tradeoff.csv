@@ -1,0 +1,6 @@
+config,mp,bits,packed_MB_frm,raw_30d_TB,crack_px,crack_survives,verdict
+0.3 MP (640x480) × 8-bit,0.3,8,0.92,9.56,2.13,Poor (2.1 px),Reject
+2 MP (1600x1200) × 8-bit,2.0,8,5.76,59.72,5.33,"Best (5.3 px, 8b)",SELECT (+JPG/PNG)
+2 MP (1600x1200) × 5-bit,2.0,5,3.6,37.32,5.33,Lost (step=8 GL),Reject (audit fail)
+6 MP (3000x2000) × 4-bit,6.0,4,9.0,93.31,10.0,Vanished (step=16),Reject
+2 MP (1600x1200) × 12-bit,2.0,12,8.64,89.58,5.33,Excellent (HDR),Capture/Defect ROI

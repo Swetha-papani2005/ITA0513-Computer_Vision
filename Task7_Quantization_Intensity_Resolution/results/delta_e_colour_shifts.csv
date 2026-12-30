@@ -1,0 +1,6 @@
+bit_depth,bits,deltaE_white,deltaE_yellow,deltaE_pink,deltaE_strip_mean
+12-bit raw,12,0.0,0.0,0.0,0.0
+8-bit,8,0.0,0.0,0.0,0.0
+6-bit,6,0.96,1.24,1.25,1.0
+5-bit,5,1.97,2.56,2.16,1.56
+4-bit,4,3.53,4.9,5.79,4.34

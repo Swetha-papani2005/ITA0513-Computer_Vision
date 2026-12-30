@@ -1,0 +1,47 @@
+============================================================================================
+TASK 7: QUANTIZATION - COMPARE INTENSITY RESOLUTIONS (SAFECURE PHARMA)
+============================================================================================
+Image size : 1600 x 1200 (2 MP)  |  Throughput: 4 strips/s (345,600/day)
+Cracks     : 30 cracked white tablets (8-12 GL darker)  |  Retention: 30 days (2 TB budget)
+LUT check  : cv2.LUT verified identical to (img // step) * step for 6, 5, and 4 bit.
+
+1. CRACK CONTRAST, DETECTION RATE, FALSE CONTOURING, DELTA-E & STORAGE
+--------------------------------------------------------------------------------------------
+BitDepth       Step   MeanGL  Vanish%    Det%  UniqG   PSNR    dE   PNG30d   Raw30d
+--------------------------------------------------------------------------------------------
+12-bit raw   0.0625   8.81GL     7.9%  100.0%   1234    Ref  0.00  59.43T 119.44T
+8-bit             1   8.77GL     9.3%  100.0%     80    Ref  0.00  16.75T  59.72T
+6-bit             4   9.20GL    12.7%  100.0%     23   42.6  1.00   5.68T  44.79T
+5-bit             8   8.53GL    24.2%  100.0%     13   38.0  1.56   3.47T  37.32T
+4-bit            16   8.53GL    44.0%   53.3%      8   29.0  4.34   2.49T  29.86T
+
+2. CIE L*a*b* COLOUR DIFFERENCE (DELTA-E) BY TABLET COLOUR
+--------------------------------------------------------------------------------------------
+BitDepth           White dE    Yellow dE      Pink dE   Strip Mean dE
+--------------------------------------------------------------------------------------------
+12-bit raw             0.00         0.00         0.00            0.00
+8-bit                  0.00         0.00         0.00            0.00
+6-bit                  0.96         1.24         1.25            1.00
+5-bit                  1.97         2.56         2.16            1.56
+4-bit                  3.53         4.90         5.79            4.34
+
+3. SPATIAL SAMPLING vs INTENSITY QUANTIZATION (2 TB BUDGET, 30 DAYS)
+--------------------------------------------------------------------------------------------
+Configuration                  MB/frm    Raw 30d   px/0.4mm Verdict             
+--------------------------------------------------------------------------------------------
+0.3 MP (640x480) × 8-bit        0.92     9.56T      2.13 Reject              
+2 MP (1600x1200) × 8-bit        5.76    59.72T      5.33 SELECT (+JPG/PNG)   
+2 MP (1600x1200) × 5-bit        3.60    37.32T      5.33 Reject (audit fail) 
+6 MP (3000x2000) × 4-bit        9.00    93.31T     10.00 Reject              
+2 MP (1600x1200) × 12-bit       8.64    89.58T      5.33 Capture/Defect ROI  
+
+4. AUDIT ASSESSMENT & RECOMMENDATION
+--------------------------------------------------------------------------------------------
+5-bit audit suitability: NOT SUITABLE — step=8 GL matches 8-12 GL crack contrast!
+  (vanished crack px = 24.2%, ΔE=1.56, only 13 Green levels -> false contours,
+   and lossless PNG still needs 3.47 TB / 30 days > 2 TB budget!).
+SELECTED: A. 8-bit (uint8) for routine storage/display (det rate 100.0%, ΔE=0.00)
+  paired with optional B. 12-bit raw (uint16) capture for HDR glare headroom & master archival.
+Image bit depth (sensor dynamic range: 8/12-bit) != Model precision (INT8 neural weights/acts).
+
+Saved quantized images & CSVs to: C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task7_Quantization_Intensity_Resolution\quantized_output and C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task7_Quantization_Intensity_Resolution\results

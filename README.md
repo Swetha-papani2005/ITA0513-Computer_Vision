@@ -34,3 +34,14 @@ Compares **`640 × 480` (0.3 MP)**, **`1600 × 1200` (2 MP)**, and **`3000 × 20
 - **B. `1600 × 1200` (2 MP — Selected)**: `5.33 px` / defect, **0.0% escape**, `1.45 TB` compressed 30-day storage (fits `2 TB`), fast CPU processing.
 - **C. `3000 × 2000` (6 MP)**: `10.00 px` / defect, lowest error, but `80 MB/s` GigE & `5.17 TB` compressed (`207.36 TB` uncompressed) exceeds `2 TB`.
 - **Full Report & Screenshots**: [Task6_Spatial_Resolution_Sampling/reports/REPORT.md](./Task6_Spatial_Resolution_Sampling/reports/REPORT.md)
+
+---
+
+### [Task 7 — Quantization: Compare Intensity Resolutions](./Task7_Quantization_Intensity_Resolution/)
+Compares **`12-bit raw (uint16)`**, **`8-bit (uint8)`**, and **reduced `6-, 5-, 4-bit`** (`cv2.LUT` / `img // step * step`) on **`2 MP` (`1600 × 1200`)** blister strips and 30 cracked white tablets (`8–12 GL` darker cracks):
+
+- **12-bit raw (`4,096` lvls)**: `1,234` smooth tablet Green levels, `7.9%` vanished crack px, `100%` det — best HDR headroom against glare.
+- **8-bit (`256` lvls — Selected)**: `80` Green levels, `9.3%` vanished px, `100%` det, `ΔE = 0.00` — keeps `8–12 GL` cracks intact.
+- **5-bit (`step = 8 GL`)**: `13` Green levels (false contours), **`24.2%` vanished crack px**, Yellow `ΔE = 2.56`, `3.47 TB` PNG/30d (**not audit-suitable**).
+- **4-bit (`step = 16 GL`)**: `8` Green levels, **`44.0%` vanished crack px**, **`53.3%` det rate**, Pink `ΔE = 5.79`.
+- **Full Report & Screenshots**: [Task7_Quantization_Intensity_Resolution/reports/REPORT.md](./Task7_Quantization_Intensity_Resolution/reports/REPORT.md)
