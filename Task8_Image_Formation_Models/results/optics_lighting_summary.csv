@@ -1,0 +1,4 @@
+config,projection,apparent_8mm_at_6mm_height,size_error_mm,size_error_pct,corner_distortion_err,illum_nonunif_pct,illum_cv_pct,glare_area_pct,est_cost_inr
+A. Ambient + Standard Lens,Perspective (uncalibrated),8.163,0.163,2.04,High (barrel k1=-0.18),51.6,26.3,9.3,10000
+B. Dome LED + Calibrated Lens,Perspective (height-corr.),8.01,0.01,0.13,Low (RMS=0.04 px),1.2,0.5,0.0,73000
+C. Dome LED + Telecentric Lens,Near-orthographic,8.0,0.0,0.0,Negligible (< 0.1%),1.2,0.5,0.0,635000

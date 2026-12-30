@@ -1,0 +1,5 @@
+method,pinholes_found,det_pct,fp_pixels,fp_foil_pct
+Ambient raw (before),6/6,100.0,5623,1.89
+Flat-field corrected,6/6,100.0,0,0.0
+Homomorphic (log FFT),6/6,100.0,0,0.0
+Diffuse Dome LED (direct),6/6,100.0,0,0.0

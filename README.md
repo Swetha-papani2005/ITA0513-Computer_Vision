@@ -48,6 +48,16 @@ Compares **`12-bit raw (uint16)`**, **`8-bit (uint8)`**, and **reduced `6-, 5-, 
 
 ---
 
+### [Task 8 — Image Formation Models: Compare Optics and Lighting Configurations](./Task8_Image_Formation_Models/)
+Demonstrates pinhole projection (`x = f · X / Z`), real checkerboard calibration (`cv2.findChessboardCorners` + `cv2.calibrateCamera`), photometric illumination (`f = i · r`), **flat-field correction**, and **homomorphic filtering** (`log f = log i + log r`):
+
+- **A. Ambient + standard lens**: `+0.163 mm` (`+2.04%`) height error, `51.6%` non-uniformity, `9.3%` glare, **`5,623` FP foil pixels**.
+- **B. Diffuse dome LED + `16 mm` calibrated lens (Selected)**: `1.2%` non-uniformity, `0.0%` glare, **`RMS = 0.0414 px`**, **`+0.010 mm`** error, **`0` FP pixels** (`~₹73,000`).
+- **C. Diffuse dome + telecentric lens**: `0.000 mm` height error, `~₹6,35,000` (`8.7×` higher cost).
+- **Full Report & Screenshots**: [Task8_Image_Formation_Models/reports/REPORT.md](./Task8_Image_Formation_Models/reports/REPORT.md)
+
+---
+
 ### [Task 9 — Applications and the Integrated System: Complete Front-End Configurations](./Task9_Integrated_System_Comparison/)
 Integrates choices from Tasks 1–8 and compares **A (Budget — `₹12.5k`)**, **B (Balanced — `₹1.42L`)**, **C (Premium — `₹7.45L`)**, plus **Option D (Smart AI Camera — `~₹4.2L`)** with real vendor-cited pricing on 75 held-out test strips (`5 classes × 5 conditions`):
 

@@ -1,0 +1,47 @@
+==========================================================================================
+TASK 8: IMAGE FORMATION MODELS - OPTICS & LIGHTING COMPARISON (SAFECURE PHARMA)
+==========================================================================================
+FOV: 120 x 90 mm  |  WD: 300 mm  |  Tablet height: +6 mm (Z_top = 294 mm)
+Geometric model: x = f * X / Z  |  Photometric model: f(x,y) = i(x,y) * r(x,y)
+
+1. FOCAL LENGTH CALCULATION (f = WD * sensor_width / FOV_width)
+------------------------------------------------------------------------------------------
+Sensor Format                Width (mm)   Exact f (mm)   Std C-Mount Lens
+------------------------------------------------------------------------------------------
+1/2" (approx)                     6.40         16.00              16 mm
+IMX392 (1920×3.45µm)              6.62         16.55              16 mm
+1/1.8"                            7.20         18.00              16 mm
+2/3"                              8.80         22.00              20 mm
+
+2. CHECKERBOARD CALIBRATION (cv2.findChessboardCorners + cv2.calibrateCamera)
+------------------------------------------------------------------------------------------
+Poses detected    : 8 / 8 tilted 9x6 checkerboards
+RMS reproj. error : 0.0414 px
+Estimated k1, k2  : k1 = -0.1844 (true -0.1800), k2 = 0.0999 (true +0.0400)
+
+3. OPTICS & LIGHTING CONFIGURATION COMPARISON (8.00 mm TABLET AT +6 mm HEIGHT)
+------------------------------------------------------------------------------------------
+Configuration                     Size@6mm  Err(mm)  NonUnif%  Glare%   Cost(Rs)
+------------------------------------------------------------------------------------------
+A. Ambient + Standard Lens         8.163mm  +0.163     51.6%    9.3%    10,000
+B. Dome LED + Calibrated Lens      8.010mm  +0.010      1.2%    0.0%    73,000
+C. Dome LED + Telecentric Lens     8.000mm  +0.000      1.2%    0.0%   635,000
+
+4. DEFECT DETECTION BEFORE vs AFTER PHOTOMETRIC CORRECTION (6 x 0.4 mm PIN-HOLES)
+------------------------------------------------------------------------------------------
+Method                          Found    Det %   FP Pixels   FP Foil %
+------------------------------------------------------------------------------------------
+Ambient raw (before)              6/6   100.0%        5623       1.89%
+Flat-field corrected              6/6   100.0%           0       0.00%
+Homomorphic (log FFT)             6/6   100.0%           0       0.00%
+Diffuse Dome LED (direct)         6/6   100.0%           0       0.00%
+
+5. RECOMMENDED OPTICS-LIGHTING CHOICE
+------------------------------------------------------------------------------------------
+SELECTED: B. Diffuse Dome LED + 16 mm Calibrated Standard Lens (+ height-corr. mm/px)
+  - Cuts non-uniformity 51.6% -> 1.2% and glare 9.3% -> 0.0%
+  - Corrects +0.163 mm (+2.04%) height error & barrel distortion within +-0.2 mm tol.
+  - ~Rs. 73,000 optics+light vs ~Rs. 6.35 Lakh for telecentric C (8.7x cheaper!).
+  - Monocular depth nets (e.g. Depth Anything): relative scale only, unsuitable for +-0.2 mm.
+
+Saved outputs & CSVs to: C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task8_Image_Formation_Models\outputs and C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task8_Image_Formation_Models\results

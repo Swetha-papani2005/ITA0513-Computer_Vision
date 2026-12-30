@@ -1,0 +1,5 @@
+sensor,sensor_width_mm,exact_focal_mm,nearest_std_lens_mm
+"1/2"" (approx)",6.4,16.0,16
+IMX392 (1920×3.45µm),6.62,16.55,16
+"1/1.8""",7.2,18.0,16
+"2/3""",8.8,22.0,20
