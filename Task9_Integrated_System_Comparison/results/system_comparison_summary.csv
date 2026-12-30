@@ -1,0 +1,4 @@
+config,acc_all_pct,acc_clean_pct,acc_difficult_pct,escape_rate_pct,avg_latency_ms,cost_inr,fits_2L_budget,storage_30d_tb,passes_600ms,passes_0p5pct_esc
+A_Budget,40.0,40.0,40.0,0.0,25.5,12500,PASS,0.3,PASS,PASS
+B_Balanced,96.0,100.0,95.0,3.33,468.2,142000,PASS,1.45,PASS,FAIL
+C_Premium,100.0,100.0,100.0,0.0,889.1,745000,FAIL,119.44,FAIL,PASS

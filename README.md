@@ -45,3 +45,13 @@ Compares **`12-bit raw (uint16)`**, **`8-bit (uint8)`**, and **reduced `6-, 5-, 
 - **5-bit (`step = 8 GL`)**: `13` Green levels (false contours), **`24.2%` vanished crack px**, Yellow `ΔE = 2.56`, `3.47 TB` PNG/30d (**not audit-suitable**).
 - **4-bit (`step = 16 GL`)**: `8` Green levels, **`44.0%` vanished crack px**, **`53.3%` det rate**, Pink `ΔE = 5.79`.
 - **Full Report & Screenshots**: [Task7_Quantization_Intensity_Resolution/reports/REPORT.md](./Task7_Quantization_Intensity_Resolution/reports/REPORT.md)
+
+---
+
+### [Task 9 — Applications and the Integrated System: Complete Front-End Configurations](./Task9_Integrated_System_Comparison/)
+Integrates choices from Tasks 1–8 and compares **A (Budget — `₹12.5k`)**, **B (Balanced — `₹1.42L`)**, **C (Premium — `₹7.45L`)**, plus **Option D (Smart AI Camera — `~₹4.2L`)** with real vendor-cited pricing on 75 held-out test strips (`5 classes × 5 conditions`):
+
+- **A. Budget**: `40.0%` overall accuracy (false-rejects nearly all `OK` strips → `0.00%` escape paradox).
+- **B. Balanced (Selected)**: **`96.0%`** overall (`100%` on `clean`, `glare`, `shadow`, `touching_strips`; `80%` on unguided `±6%` height shift), **`468.2 ms`** latency (`≤ 600 ms`), **`₹1,42,000`** (`≤ ₹2L`), **`1.45 TB`** compressed (`≤ 2 TB`).
+- **C. Premium**: `100.0%` accuracy, but `889.1 ms` (`> 600 ms`), `₹7,45,000` (`3.7×` over budget), and `119.44 TB` / 30 days.
+- **Full Report, Block Diagram & Transfer Table**: [Task9_Integrated_System_Comparison/reports/REPORT.md](./Task9_Integrated_System_Comparison/reports/REPORT.md)

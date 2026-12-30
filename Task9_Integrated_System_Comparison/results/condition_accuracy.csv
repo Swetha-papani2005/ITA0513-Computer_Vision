@@ -1,0 +1,6 @@
+condition,A_Budget,B_Balanced,C_Premium
+clean,40.0,100.0,100.0
+glare,40.0,100.0,100.0
+shadow,40.0,100.0,100.0
+motion_height,40.0,80.0,100.0
+touching_strips,40.0,100.0,100.0
