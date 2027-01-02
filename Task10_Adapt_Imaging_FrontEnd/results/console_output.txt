@@ -1,0 +1,33 @@
+==============================================================================================
+TASK 10: RE-APPLY AND ADAPT THE IMAGING FRONT-END (0.1 mm, 0.8 m/s, DUAL-MODE)
+==============================================================================================
+New targets: Defect = 0.1 mm  |  Speed = 0.8 m/s (8.89 fps min)  |  Decision <= 300 ms
+Line-scan C: 4096 px across 120 mm = 0.0293 mm/px (3.41 px/defect) -> 27,307 lines/s!
+
+1. MOTION BLUR AT 0.8 m/s (vs OLD 0.4 m/s)
+----------------------------------------------------------------------------------------------
+  Exposure   Blur @0.4m/s   Blur @0.8m/s   vs 0.1mm Status            
+----------------------------------------------------------------------------------------------
+    100 us      0.0400 mm      0.0800 mm      0.80x FAIL (smears)     
+     50 us      0.0200 mm      0.0400 mm      0.40x Marginal          
+     25 us      0.0100 mm      0.0200 mm      0.20x PASS (<=0.25x)    
+     15 us      0.0060 mm      0.0120 mm      0.12x PASS (<=0.25x)    
+
+2. STRATEGY COMPARISON (16 SURFACE + 16 TRANSMISSION-ONLY 0.1 mm DEFECTS)
+----------------------------------------------------------------------------------------------
+Strategy                           px/0.1  Surf%  Trans%  Comb%    MB/s  Lat(ms)  Cost(Rs)
+----------------------------------------------------------------------------------------------
+Task 9 Unchanged (baseline)          1.33  93.8%    0.0%  46.9%    51.2    64.0   142,000
+A. Retain + ROI (0.025 ms)           1.33  81.2%    0.0%  40.6%     8.5    48.6   142,000
+B. Modify (12 MP + Hood + 12b)       3.33 100.0%    0.0%  50.0%   160.0   121.3   285,000
+C. Redesign (Dual + 4k Line-Scan)    3.41 100.0%  100.0% 100.0%   184.8   123.4   540,000
+
+3. DECISION: REDESIGN (STRATEGY C — DUAL-SIDE SENSING INSIDE ENCLOSURE)
+----------------------------------------------------------------------------------------------
+  - Strategy A (RETAIN) FAILS: 1.33 px < 2 px Nyquist, daylight clip, 0% transmission.
+  - Strategy B (MODIFY) catches surface 0.1 mm (3.33 px) but MISSES transmission-only defects!
+  - Strategy C (REDESIGN) catches BOTH surface & transmission-only 0.1 mm defects inside hood,
+    at 27,307 lines/s, ~184.8 MB/s (12-bit trans + 8-bit refl -> needs 5GigE/10GigE!).
+  - NOT suitable if product switches to 100% opaque foil/carton backing (blocks backlight!).
+
+Saved CSVs & simulated captures to: C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task10_Adapt_Imaging_FrontEnd\results and C:\Users\DELL\.gemini\antigravity\scratch\ITA0513-Computer_Vision\Task10_Adapt_Imaging_FrontEnd\outputs

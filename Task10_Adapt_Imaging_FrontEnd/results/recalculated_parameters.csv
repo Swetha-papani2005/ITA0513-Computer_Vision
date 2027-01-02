@@ -1,0 +1,10 @@
+parameter,task9_old,task10_new,change
+Smallest defect,0.40 mm,0.10 mm,4x finer
+Belt speed,0.40 m/s,0.80 m/s,2x faster
+Min. pixel pitch (4 px/def),0.075 mm/px (2 MP),0.025 mm/px (17 MP),3x finer/axis
+Min. area-scan frame rate,4.44 fps,8.89 fps,2x rate
+Line-scan rate (4 px/def),"4,000 Hz (0.10 mm)","32,000 Hz (0.025 mm)",8x rate
+Blur @ 0.1 ms strobe,0.04 mm (0.1x def),0.08 mm (0.8x def),Needs <=0.025 ms!
+Reject-gate travel (0.3 m),750 ms,375 ms,Decision <=300 ms
+Illumination,Fluorescent (100 Hz),Variable daylight,Needs enclosure!
+Imaging mode,Reflected only,Reflected + Transm.,Dual-side required

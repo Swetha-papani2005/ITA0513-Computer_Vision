@@ -1,0 +1,8 @@
+parameter,task9_old,task10_new,change
+Smallest defect (mm),0.4 mm,0.1 mm,4x finer (INVALID)
+Belt speed (m/s),0.4 m/s,0.8 m/s,2x faster (INVALID)
+Min. frame rate (90mm FOV),4.44 fps,8.89 fps,2x higher (MODIFY)
+Decision time limit,600 ms,300 ms (assumed),2x tighter (MODIFY)
+Ambient illumination,500-800 lux FL,Variable daylight,Needs hood (INVALID)
+Imaging mode,Reflected only,Reflected + trans.,Dual-side (REDESIGN)
+Bit depth,8-bit,10/12-bit,Higher DR (MODIFY)

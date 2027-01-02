@@ -1,0 +1,5 @@
+exposure_ms,exposure_us,blur_at_0p4_m_s_mm,blur_at_0p8_m_s_mm,vs_0p1mm_defect,status_0p1mm
+0.1,100,0.04,0.08,0.80x,FAIL (smears)
+0.05,50,0.02,0.04,0.40x,Marginal
+0.025,25,0.01,0.02,0.20x,PASS (<=0.25x)
+0.015,15,0.006,0.012,0.12x,PASS (<=0.25x)

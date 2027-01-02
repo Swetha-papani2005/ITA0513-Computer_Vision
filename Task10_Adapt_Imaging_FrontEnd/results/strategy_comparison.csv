@@ -1,0 +1,4 @@
+strategy,decision,px_per_0p1mm,blur_mm_at_0p8ms,surf_det_pct,surf_peak_gl,trans_det_pct,trans_peak_gl,data_rate_MB_s,raw_30d_TB,est_decision_ms,est_cost_inr,verdict
+A. Retain Task 9 + ROI,RETAIN,1.33,0.08,100.0,89.5,0.0,2.4,25.6,66.4,50.1,142000,FAIL (Nyquist + Transm.)
+B. Modify (12-17MP+Hood),MODIFY,4.0,0.02,100.0,139.4,0.0,3.9,230.4,597.2,145.0,310000,PARTIAL (Misses Transm.)
+C. Redesign Dual-Side,REDESIGN,4.0,0.012,100.0,139.6,100.0,96.5,393.2,1019.2,210.0,620000,SELECT (Meets ALL specs)

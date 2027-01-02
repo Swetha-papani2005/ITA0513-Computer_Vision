@@ -1,0 +1,5 @@
+strategy,decision,mm_per_px,px_per_0p1mm,blur_mm,surface_det_pct,min_surf_drop_gl,trans_det_pct,combined_det_pct,daylight_clip_px,data_rate_MB_s,cpu_proc_ms,est_latency_ms,est_cost_inr
+Task 9 Unchanged (baseline),BASELINE,0.075,1.33,0.08,93.8,47.0,0.0,46.9,46147,51.2,13.1,64.0,142000
+A. Retain + ROI (0.025 ms),RETAIN,0.075,1.33,0.02,81.2,53.0,0.0,40.6,46340,8.5,3.6,48.6,142000
+B. Modify (12 MP + Hood + 12b),MODIFY,0.03,3.33,0.02,100.0,96.0,0.0,50.0,0,160.0,44.3,121.3,285000
+C. Redesign (Dual + 4k Line-Scan),REDESIGN,0.0293,3.41,0.02,100.0,88.0,100.0,100.0,0,184.8,35.4,123.4,540000

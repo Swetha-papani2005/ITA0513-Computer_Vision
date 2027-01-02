@@ -65,3 +65,13 @@ Integrates choices from Tasks 1–8 and compares **A (Budget — `₹12.5k`)**, 
 - **B. Balanced (Selected)**: **`96.0%`** overall (`100%` on `clean`, `glare`, `shadow`, `touching_strips`; `80%` on unguided `±6%` height shift), **`468.2 ms`** latency (`≤ 600 ms`), **`₹1,42,000`** (`≤ ₹2L`), **`1.45 TB`** compressed (`≤ 2 TB`).
 - **C. Premium**: `100.0%` accuracy, but `889.1 ms` (`> 600 ms`), `₹7,45,000` (`3.7×` over budget), and `119.44 TB` / 30 days.
 - **Full Report, Block Diagram & Transfer Table**: [Task9_Integrated_System_Comparison/reports/REPORT.md](./Task9_Integrated_System_Comparison/reports/REPORT.md)
+
+---
+
+### [Task 10 — Re-apply and Adapt the Imaging Front-End](./Task10_Adapt_Imaging_FrontEnd/)
+Adapts the Task 9 Balanced front-end to new constraints: **`0.1 mm` defects** (`4×` finer), **`0.8 m/s`** (`2×` faster, `8.89 fps`), **variable daylight**, and **reflected + back-lit transmission** imaging:
+
+- **A. Retain + ROI (`2 MP`, `25 µs`)**: `1.33 px/defect`, `46,340` daylight-clipped px, `0%` transmission (**`40.6%`** combined).
+- **B. Modify (`12 MP` + hood + `12-bit`)**: `3.33 px/defect`, `100%` surface, `0%` transmission (**`50.0%`** combined).
+- **C. Redesign (Dual-side + `4k` line-scan @ `27.3 kHz` — Selected)**: `3.41 px/defect`, **`100%` surface + `100%` transmission**, `0` daylight clip, `184.8 MB/s` (requires `5GigE/10GigE`).
+- **Full Report & Architecture**: [Task10_Adapt_Imaging_FrontEnd/reports/REPORT.md](./Task10_Adapt_Imaging_FrontEnd/reports/REPORT.md)
